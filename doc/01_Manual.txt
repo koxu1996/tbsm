@@ -84,8 +84,13 @@ to the end something like:
   # Auto start tbsm after login on first two VTs
   [[ $XDG_VTNR -le 2 ]] && tbsm
 
-This is only an suggestion, there may better ways. Look at section 4- how others
-configured their system.
+This is only a suggestion but was the "classic setup" till v0.7. Most hints at
+at section 4- are based on this (not so perfect) check. The problem with this is
+that some programs start a login shell and this test does not check the actual
+terminal but only a previously set variable. So better use something like this:
+
+  # Auto start tbsm after login on first two VTs
+  [[ $(tty) =~ /dev/tty[a-z]*[1-2]$ ]] && tbsm
 
 NOTE: Ensure you start no other display manager. Check your distribution's
       documentation how to disable system services or uninstall packages.
